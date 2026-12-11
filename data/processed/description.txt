@@ -1,1 +1,1 @@
-The processed datasets used in this project are disposed here.
+Neste diretório está disposto a base de dados final utilizada na modelagem e ajuste dos modelos.
