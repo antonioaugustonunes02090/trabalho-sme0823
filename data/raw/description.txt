@@ -1,1 +1,5 @@
-The raw datasets used in this project are disposed here.
+Os dados brutos utilizados no projeto estão neste diretório;
+
+link para download da malha municipal IBGE: 
+https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/Brasil/BR_Municipios_2025.zip
+
