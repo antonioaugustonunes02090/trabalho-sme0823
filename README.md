@@ -11,7 +11,13 @@ A base analítica consolidada reúne **$N = 5.563$ municípios brasileiros** dis
 ### Especificação do Modelo Final (`hmodel_base`)
 Ajustado via `glmmTMB` com distribuição Binomial Negativa quadrática (`nbinom2`), *offset* populacional (`offset(log(pop_total))`), intercepto aleatório regional `(1 | rgint)` e componente de inflação de zeros modelado pelo porte populacional (`ziformula = ~ log(pop_total)`):
 
-$$\log(\mu_i) = \log(\text{Pop}_i) + \beta_0 + \beta_1 z(\text{lit\_ratio}_i) + \beta_2 z(\text{cadun\_ratio}_i) + \beta_3 z(\text{avg\_years\_study}_i) + \beta_4 \text{is\_regcap}_i + \beta_5 \text{has\_cta\_sae}_i + \beta_6 \log(\text{Pop}_i) + u_{g(i)}$$
+```math
+\begin{aligned}
+\log(\mu_i) &= \log(\text{Pop}_i) + \beta_0 + \beta_1 z(\text{lit\_ratio}_i) + \beta_2 z(\text{cadun\_ratio}_i) + \beta_3 z(\text{avg\_years\_study}_i) \\
+            &\quad + \beta_4 \text{is\_regcap}_i + \beta_5 \text{has\_cta\_sae}_i + \beta_6 \log(\text{Pop}_i) + u_{g(i)} \\[6pt]
+\text{logit}(\pi_i) &= \gamma_0 + \gamma_1 \log(\text{Pop}_i), \qquad u_g \sim \mathcal{N}(0, \sigma_u^2)
+\end{aligned}
+```
 
 $$\text{logit}(\pi_i) = \gamma_0 + \gamma_1 \log(\text{Pop}_i), \qquad u_g \sim \mathcal{N}(0, \sigma_u^2)$$
 
