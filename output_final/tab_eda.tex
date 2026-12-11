@@ -1,0 +1,31 @@
+A base anal\'itica final re\'une $N = 5.563$ munic\'ipios brasileiros distribu\'idos nas $133$ Regi\~oes Geogr\'aficas Intermedi\'arias (\texttt{rgint}), totalizando $17.879$ notifica\c{c}\~oes de HIV registradas em 2024 (taxa nacional agregada de $8.81$ casos por $100$ mil habitantes). A Tabela~\ref{tab:eda} sintetiza as estat\'isticas descritivas da vari\'avel resposta e das principais covari\'aveis demogr\'aficas, socioecon\^omicas e de infraestrutura do SUS.
+
+\begin{table}[H]
+\centering
+\caption{Estat\'isticas descritivas das vari\'aveis municipais analisadas ($N = 5.563$ munic\'ipios, Brasil, 2023--2024).}
+\label{tab:eda}
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lrrrrrr}
+\toprule
+Vari\'avel & M\'edia & DP & Mediana & IIQ & M\'inimo & M\'aximo \\
+\midrule
+\multicolumn{7}{l}{\textit{Vari\'avel resposta}} \\
+Notifica\c{c}\~oes de HIV 2024 (\texttt{new\_cases\_2024}) & $3{,}21$ & $23{,}38$ & $0$ & $1$ & $0$ & $1.015$ \\
+Taxa municipal de HIV 2024 (/100 mil hab.) & $4{,}88$ & $8{,}44$ & $0{,}00$ & $7{,}55$ & $0$ & $109{,}35$ \\
+Propor\c{c}\~ao de zeros em \texttt{new\_cases\_2024} (\%) & \multicolumn{6}{c}{$57.79\%$ (3.215 munic\'ipios)} \\
+\midrule
+\multicolumn{7}{l}{\textit{Demografia e indicadores socioecon\^omicos}} \\
+Popula\c{c}\~ao total (\texttt{pop\_total}) & $36.493$ & $206.646$ & $11.069$ & $19.246$ & $833$ & $11.451.999$ \\
+Raz\~ao de alfabetiza\c{c}\~ao (\texttt{lit\_ratio}) & $0{,}882$ & $0{,}076$ & $0{,}906$ & $0{,}124$ & $0{,}632$ & $0{,}991$ \\
+Raz\~ao no Cad\'Unico (\texttt{cadun\_ratio}) & $0{,}592$ & $0{,}209$ & $0{,}603$ & $0{,}337$ & $0{,}038$ & $1{,}000$ \\
+Anos m\'edios de estudo (\texttt{avg\_years\_study}) & $8{,}16$ & $1{,}11$ & $8{,}10$ & $1{,}60$ & $4{,}10$ & $12{,}30$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Infraestrutura do SUS e testagem}} \\
+UBS / 10 mil hab. (\texttt{ubs\_per\_10k}) & $5{,}08$ & $2{,}93$ & $4{,}54$ & $2{,}92$ & $0$ & $37{,}94$ \\
+Equipes APS / 10 mil hab. (\texttt{aps\_teams\_per\_10k}) & $4{,}30$ & $1{,}31$ & $4{,}28$ & $1{,}72$ & $0{,}32$ & $14{,}66$ \\
+Testes r\'apidos HIV 2023 / 10 mil (\texttt{hiv\_tests\_2023\_per10k}) & $112{,}0$ & $269{,}1$ & $0$ & $117$ & $0$ & $5.779$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
