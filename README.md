@@ -11,14 +11,18 @@ A base analítica consolidada reúne **$N = 5.563$ municípios brasileiros** dis
 ### Especificação do Modelo Final (`hmodel_base`)
 Ajustado via `glmmTMB` com distribuição Binomial Negativa quadrática (`nbinom2`), *offset* populacional (`offset(log(pop_total))`), intercepto aleatório regional `(1 | rgint)` e componente de inflação de zeros modelado pelo porte populacional (`ziformula = ~ log(pop_total)`):
 
-$$\log(\mu_i) = \log(\text{Pop}_i) + \beta_0 + \beta_1 z(\text{lit\_ratio}_i) + \beta_2 z(\text{cadun\_ratio}_i) + \beta_3 z(\text{avg\_years\_study}_i) + \beta_4 \text{is\_regcap}_i + \beta_5 \text{has\_cta\_sae}_i + \beta_6 \log(\text{Pop}_i) + u_{g(i)}$$
-
-$$\text{logit}(\pi_i) = \gamma_0 + \gamma_1 \log(\text{Pop}_i), \qquad u_g \sim \mathcal{N}(0, \sigma_u^2)$$
+```math
+\begin{aligned}
+\log(\mu_i) &= \log(\text{Pop}_i) + \beta_0 + \beta_1 z(\text{lit\_ratio}_i) + \beta_2 z(\text{cadun\_ratio}_i) + \beta_3 z(\text{avg\_years\_study}_i) \\
+            &\quad + \beta_4 \text{is\_regcap}_i + \beta_5 \text{has\_cta\_sae}_i + \beta_6 \log(\text{Pop}_i) + u_{g(i)} \\[6pt]
+\text{logit}(\pi_i) &= \gamma_0 + \gamma_1 \log(\text{Pop}_i), \qquad u_g \sim \mathcal{N}(0, \sigma_u^2)
+\end{aligned}
+```
 
 ### Principais Achados
 * **Escalamento urbano superlinear e zeros estruturais:** o número esperado de notificações cresce proporcionalmente a $\text{Pop}^{1,0735}$ ($\approx +5,2\%$ na taxa *per capita* a cada duplicação populacional), com acréscimo de $+20\%$ nas Capitais Regionais ($\text{IRR} = 1,20$). Na inflação de zeros, a chance de zero estrutural cai fortemente com o porte populacional ($\text{OR} = 0,293$), com ponto de inflexão de $50\%$ em torno de $2.054$ habitantes.
 * **Efeito dual e confundimento socioeconômico:** escolaridade e alfabetização associam-se positivamente à detecção (`lit_ratio`: $\text{IRR} = 1,31$; `avg_years_study`: $\text{IRR} = 1,12$). A proporção no CadÚnico (`cadun_ratio`) inverte o sinal da análise bivariada (negativa) para o modelo ajustado ($\text{IRR} = 1,26$), configurando confundimento negativo (Paradoxo de Simpson).
-* **Infraestrutura do SUS:** a presença de serviços especializados em HIV/Aids (`has_cta_sae`, CNES-SR `SERV_ESP == "106"`) associa-se a maior detecção ($\text{IRR} = 1,12$). A aparente associação negativa da densidade de UBS mostrou-se um artefato de denominador corrigido por $\log(\text{pop\_total})$, enquanto indicadores adicionais de APS, UDM e testagem rápida não melhoraram o BIC.
+* **Infraestrutura do SUS:** a presença de serviços especializados em HIV/Aids (`has_cta_sae`, CNES-SR `SERV_ESP == "106"`) associa-se a maior detecção ($\text{IRR} = 1,12$). A aparente associação negativa da densidade de UBS mostrou-se um artefato de denominador corrigido por $\log(\text{pop\\_total})$, enquanto indicadores adicionais de APS, UDM e testagem rápida não melhoraram o BIC.
 * **Heterogeneidade regional e validação:** a variabilidade não explicada entre `rgint` corresponde a uma **MIRR = 1,44**, com aderência dos modos condicionais (BLUPs) à normalidade. A validação cruzada *5-fold* estratificada ($M_1$–$M_4$), os diagnósticos DHARMa e cinco cenários de estresse (exclusão do Top 1% de casos/taxas, exclusão de Capitais Regionais, efeito aleatório por UF e NB2 sem ZI) confirmam a estabilidade e parcimônia do modelo selecionado.
 
 ---
